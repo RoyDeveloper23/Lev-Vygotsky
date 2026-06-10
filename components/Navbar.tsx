@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import logoColegio from "@/public/logo.png";
 import { usePathname } from "next/navigation";
 import { Menu, X, MessageSquare, ChevronDown } from "lucide-react";
 
@@ -45,7 +46,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-3 group">
             <div className="relative w-12 h-12 md:w-14 md:h-14 flex-shrink-0">
               <Image
-                src="/logo.png"
+                src={logoColegio}
                 alt="Logo Lev Vygotski"
                 fill
                 className="object-contain rounded-full"

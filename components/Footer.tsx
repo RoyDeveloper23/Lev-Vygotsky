@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import logoColegio from "@/public/logo.png";
 import {
   Phone,
   Mail,
@@ -29,7 +30,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 mb-4">
               <div className="relative w-14 h-14 flex-shrink-0">
                 <Image
-                  src="/logo.png"
+                  src={logoColegio}
                   alt="Logo Lev Vygotski"
                   fill
                   className="object-contain rounded-full ring-2 ring-gold-500/40"
