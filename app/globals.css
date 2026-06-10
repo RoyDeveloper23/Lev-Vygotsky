@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --forest-dark: #1e421e;
+  --forest-mid: #2d682d;
+  --forest-light: #3d823d;
+  --gold: #c49a30;
+  --gold-light: #d4a843;
+  --cream: #faf8f3;
+  --parchment: #f2ede0;
+  --text-dark: #1a1a1a;
+  --text-mid: #3d3d3d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-gray-900;
+    font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-forest-700 text-white px-6 py-3 rounded font-semibold
+           hover:bg-forest-800 active:bg-forest-900 transition-all duration-200 shadow-md hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-forest-700 text-forest-700 px-6 py-3 rounded font-semibold
+           hover:bg-forest-700 hover:text-white transition-all duration-200;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold-500 text-white px-6 py-3 rounded font-semibold
+           hover:bg-gold-600 transition-all duration-200 shadow-md;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-forest-800 mb-2;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+
+  .section-subtitle {
+    @apply text-gray-500 text-lg mb-10;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow duration-200;
+  }
+
+  .form-label {
+    @apply block text-sm font-semibold text-gray-700 mb-1;
+  }
+
+  .form-input {
+    @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 text-sm
+           focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent
+           placeholder:text-gray-400 transition-all duration-150;
+  }
+
+  .form-select {
+    @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 text-sm
+           focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent
+           bg-white transition-all duration-150;
+  }
+
+  .form-textarea {
+    @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-gray-900 text-sm
+           focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent
+           placeholder:text-gray-400 transition-all duration-150 resize-none;
+  }
+}
+
+/* Decorative border for section dividers */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #c49a30, transparent);
+}
+
+/* Animated underline for nav links */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #c49a30;
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Hero texture overlay */
+.hero-texture {
+  background-image: 
+    radial-gradient(ellipse at 70% 30%, rgba(61, 130, 61, 0.15) 0%, transparent 60%),
+    linear-gradient(135deg, #193719 0%, #1e421e 40%, #0d1f0d 100%);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+
+/* Pulse dot for new comunicados */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse-dot {
+  animation: pulse-dot 1.5s ease-in-out infinite;
+}
